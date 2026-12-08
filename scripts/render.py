@@ -64,7 +64,7 @@ def render(paths, layout, background=None, only_colour=None, colour=None):
         flat = Image.new("RGBA", image.size, background + (255,))
         flat.alpha_composite(image)
         return flat.convert("RGB")
-    # Where nothing is drawn keep a real colour, not black, so filtering at the edge cannot pull it dark.
+    # Keep a real colour where nothing is drawn: filtering at the edge must not pull it dark.
     arr = np.asarray(image).copy()
     arr[arr[..., 3] == 0, :3] = colour or OUTLINE
     return Image.fromarray(arr, "RGBA")
@@ -79,7 +79,7 @@ def main():
 
     for name, kwargs in {
         "ic_launcher_foreground": {},
-        # Android 13 themed icons use only the alpha: the whole silhouette, the pieces still apart.
+        # Android 13 themed icons use only alpha: the whole silhouette, pieces still apart.
         "ic_launcher_monochrome": {"only_colour": OUTLINE, "colour": (0, 0, 0)},
     }.items():
         render(paths, ANDROID, **kwargs).save(

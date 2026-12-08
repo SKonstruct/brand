@@ -15,7 +15,7 @@ def colours(node, where="tokens/colors.json"):
         elif not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(value)):
             problems.append(f"{where}.{key} is not a #RRGGBB colour: {value!r}")
 
-# (text or fill colour, background, minimum WCAG 2.1 contrast, what it is for). Keep in step with the README table.
+# (text or fill colour, background, minimum WCAG 2.1 contrast, use). Keep in step with the README table.
 PAIRS = [
     ("text", "ground", 4.5, "body text"),
     ("text", "surface", 4.5, "body text"),
